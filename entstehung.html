@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none';">
+<meta name="theme-color" content="#f6f8fb">
+<title>Entstehung – Einmaleins Battle</title>
+<style>
+:root {
+  --bg: #f6f8fb; --bg2: #ffffff; --card: #ffffff; --card-h: #f1f5f9;
+  --border: #d8e0ec; --text: #0f172a; --muted: #475569; --dim: #64748b;
+  --accent: #0284c7; --accent-bg: rgba(2, 132, 199, 0.11);
+  --user-bg: #eef7ff; --user-border: #bae6fd;
+  --bot-bg: #ffffff; --bot-border: #d8e0ec;
+  --bug-bg: #fff1f2; --bug-text: #be123c; --bug-border: #fecdd3;
+  --status-bg: #f8fafc; --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+body.dark {
+  --bg: #0b101b; --bg2: #111827; --card: #161f30; --card-h: #1e2a40;
+  --border: #26334a; --text: #eef2f8; --muted: #94a3b8; --dim: #64748b;
+  --accent: #38bdf8; --accent-bg: rgba(56, 189, 248, 0.15);
+  --user-bg: #12263f; --user-border: #1e4268;
+  --bot-bg: #161f30; --bot-border: #26334a;
+  --bug-bg: rgba(251, 113, 133, 0.14); --bug-text: #fda4af; --bug-border: rgba(251, 113, 133, 0.35);
+  --status-bg: #0f1727; --shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.58; -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em; background: var(--card-h);
+  border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.topbar-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--card-h); text-decoration: none; }
+.btn-primary { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.wrap { max-width: 820px; margin: 0 auto; padding: 26px 16px 64px; }
+.hero {
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+  padding: 24px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.25; }
+.hero .sub { margin: 0 0 12px; color: var(--muted); font-size: 0.98rem; }
+.hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+.day-sep {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+}
+.day-pill {
+  background: var(--accent-bg); color: var(--accent);
+  font-weight: 700; font-size: 0.84rem; padding: 4px 11px; border-radius: 999px;
+}
+.day-sub { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.msg {
+  border-radius: var(--radius); padding: 14px 16px; margin: 12px 0;
+  border: 1px solid var(--bot-border); background: var(--bot-bg); box-shadow: var(--shadow);
+}
+.msg-user { background: var(--user-bg); border-color: var(--user-border); }
+.msg-head {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px; font-size: 0.82rem; color: var(--dim);
+}
+.msg-who { font-weight: 700; color: var(--text); }
+.msg-time { margin-left: auto; font-variant-numeric: tabular-nums; }
+.bug-tag {
+  background: var(--bug-bg); color: var(--bug-text); border: 1px solid var(--bug-border);
+  border-radius: 999px; padding: 1px 8px; font-size: 0.74rem; font-weight: 600;
+}
+.msg-body p { margin: 0 0 8px; }
+.msg-body p:last-child { margin-bottom: 0; }
+.msg-body ul { margin: 6px 0 6px 20px; padding: 0; }
+.msg-body li { margin: 3px 0; }
+.msg-status {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--status-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 13px; margin: 10px 0;
+  font-size: 0.88rem; color: var(--muted);
+}
+footer {
+  margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border);
+  color: var(--dim); font-size: 0.84rem; display: flex; flex-wrap: wrap;
+  justify-content: space-between; gap: 10px;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-links">
+    <a class="btn btn-primary" href="./">← Zur App (Einmaleins Battle)</a>
+    <a class="btn" href="https://github.com/sturmju/einmaleins-battle" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+    <a class="btn" href="https://jsturm.de/" target="_blank" rel="noopener noreferrer">jsturm.de</a>
+  </div>
+  <button id="theme-btn" class="btn" type="button">🌙 Dunkel</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>✖️ Entstehung: Einmaleins Battle</h1>
+    <p class="sub">Kopfrechen-Trainer &amp; Multiplayer-Duell (1–4 Spieler) fürs kleine/große Einmaleins, Quadrate, Potenzen &amp; Terme</p>
+    <p>Rekonstruierte Entwicklungsgeschichte aus den Projektnotizen und Git-Meilensteinen (Juli–Dezember 2026). Private Geräte-Skripte wurden für die Open-Source-Version entfernt.</p>
+  </section>
+
+  <section id="timeline">
+<div class="day-sep"><div class="day-pill">📅 Sommer 2026</div><div class="day-sub">Spielerisches Einmaleins-Üben zu Hause</div></div>
+<div class="msg-status"><span class="st-ico">🧭</span><span class="st-txt"><strong>Auslöser:</strong> Einmaleins- und Kopfrechen-Übungen für Kinder in der Grundschule und 5./6. Klasse motivierender machen — nicht als trockenes Arbeitsblatt, sondern als flottes Duell am Tablet oder Laptop, bei dem bis zu vier Spieler (auch mit unterschiedlichen Schwierigkeitsstufen!) gegeneinander antreten können.</span></div>
+<article class="msg msg-bot"><div class="msg-head"><span class="msg-who">✨ KI-Assistent</span></div><div class="msg-body"><p>Entstanden ist ein komplett im Browser laufender Kopfrechen-Trainer mit:</p><ul><li><strong>1 bis 4 Spielern gleichzeitig</strong> auf einem Gerät — jeder Spieler kann eigene Reihen, Aufgabentypen und Schwierigkeitsgrade einstellen (fair für Geschwister unterschiedlichen Alters oder Eltern vs. Kind).</li><li><strong>Aufgabenvielfalt:</strong> Kleines &amp; großes Einmaleins, Division, Quadratzahlen, Potenzen und zusammengesetzte Terme.</li><li><strong>On-Screen-Numpad &amp; Tastatur-Steuerung</strong> für Tablets, Handys und Laptops.</li></ul></div></article>
+<div class="day-sep"><div class="day-pill">📅 15.–21. Juli 2026</div><div class="day-sub">Offline-PWA &amp; Konsolidierung</div></div>
+<div class="msg-status"><span class="st-ico">🧭</span><span class="st-txt"><strong>15. Juli 2026:</strong> Umbau zur installierbaren Offline-PWA (eigenes App-Icon, Manifest, Service Worker mit isoliertem Cache).</span></div>
+<div class="msg-status"><span class="st-ico">🧭</span><span class="st-txt"><strong>21. Juli 2026:</strong> Mehrere parallel entstandene Experimentier-Varianten wurden zu einer einzigen, sauberen Hauptversion zusammengeführt.</span></div>
+<div class="day-sep"><div class="day-pill">📅 Herbst / Dezember 2026</div><div class="day-sub">Feinschliff für Touch-Geräte &amp; Open-Source-Release</div></div>
+<article class="msg msg-bot"><div class="msg-head"><span class="msg-who">✨ KI-Assistent</span><span class="bug-tag">UX-Verbesserung</span></div><div class="msg-body"><p>Das On-Screen-Numpad wurde als <strong>Standard aktiviert</strong> (inkl. sauberer Einmal-Migration für bestehende Browser-Einstellungen), damit das Spiel auf iPads und Smartphones sofort ohne Systemtastatur spielbar ist. Für das GitHub-Release wurden sämtliche privaten Tracking-Skripte entfernt.</p></div></article>
+  </section>
+
+  <footer>
+    <span>Erstellt von <a href="https://jsturm.de/" target="_blank" rel="noopener noreferrer">Jürgen Sturm</a> mit KI-Unterstützung</span>
+    <span>Quellcode (MIT): <a href="https://github.com/sturmju/einmaleins-battle" target="_blank" rel="noopener noreferrer">github.com/sturmju/einmaleins-battle</a></span>
+  </footer>
+</main>
+
+<script>
+(function() {
+  const btn = document.getElementById('theme-btn');
+  const key = 'entstehung-dark-einmaleins-battle';
+  function setTheme(dark) {
+    document.body.classList.toggle('dark', dark);
+    btn.textContent = dark ? '☀️ Hell' : '🌙 Dunkel';
+    try { localStorage.setItem(key, dark ? '1' : '0'); } catch(e) {}
+  }
+  try {
+    if (localStorage.getItem(key) === '1' || (localStorage.getItem(key) === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      setTheme(true);
+    }
+  } catch(e) {}
+  btn.addEventListener('click', () => setTheme(!document.body.classList.contains('dark')));
+})();
+</script>
+</body>
+</html>
