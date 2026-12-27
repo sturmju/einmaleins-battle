@@ -2,11 +2,9 @@
 
 An interactive **mental-math trainer & multiplayer battle game** (1–4 players on one screen) for practicing multiplication tables, division, squares, powers, and arithmetic expressions — built as a zero-dependency, offline-capable PWA.
 
-**Live Demo:**
-- **Einmaleins Battle:** https://sturmju.github.io/einmaleins-battle/
-- **Making-of (German):** https://sturmju.github.io/einmaleins-battle/entstehung.html
+**Live Demo:** https://sturmju.github.io/einmaleins-battle/
 
-> **Language note:** The app UI and making-of notes are in **German**.
+> **Language note:** The app UI is in **German**.
 
 ## Backstory
 
